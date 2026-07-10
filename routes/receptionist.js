@@ -188,7 +188,7 @@ router.post('/appointments/:token', uploadAdvanceReceipt, auth, receptionistAuth
       // Bakı saati = UTC + 4
       const bakuHour = (startTime.getUTCHours() + 4) % 24;
 
-      const isIyun = month === 5;              // İyun ayı
+      const isIyun = month === 5 || month === 6;              // İyun və İyul ayları
       const isWeekday = dayOfWeek >= 1 && dayOfWeek <= 5; // B.e - Cümə
       const isDiscountHour = bakuHour >= 11 && bakuHour < 17;              // Bakı 11:00-17:00 arası
 
@@ -200,7 +200,7 @@ router.post('/appointments/:token', uploadAdvanceReceipt, auth, receptionistAuth
         const discountAmount = (originalPrice * discountPercent) / 100;
         const finalPrice = Math.round(originalPrice - discountAmount);
 
-        const reason = 'İyun ayı həftəiçi endirimi (15%) - 11:00-17:00 (Bakı saati)';
+        const reason = 'İyun/İyul ayı həftəiçi endirimi (15%) - 11:00-17:00 (Bakı saati)';
 
         appointmentData.price = finalPrice;
         appointmentData.discountApplied = true;
@@ -681,7 +681,7 @@ router.put('/appointments/:id', auth, receptionistAuth, async (req, res) => {
       // Bakı saati = UTC + 4
       const bakuHour = (startTime.getUTCHours() + 4) % 24;
 
-      const isIyun = month === 5;
+      const isIyun = month === 5 || month === 6;
       const isWeekday = dayOfWeek >= 1 && dayOfWeek <= 5;
       const isDiscountHour = bakuHour >= 11 && bakuHour < 17; // Bakı 11:00-17:00 arası
 
@@ -699,7 +699,7 @@ router.put('/appointments/:id', auth, receptionistAuth, async (req, res) => {
         const discountPercent = 15;
         const discountAmount = (originalPrice * discountPercent) / 100;
         const finalPrice = Math.round(originalPrice - discountAmount);
-        const reason = 'İyun ayı həftəiçi endirimi (15%) - 11:00-17:00 (Bakı saati)';
+        const reason = 'İyun/İyul ayı həftəiçi endirimi (15%) - 11:00-17:00 (Bakı saati)';
 
         req.body.price = finalPrice;
         req.body.discountApplied = true;
