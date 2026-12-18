@@ -30,6 +30,11 @@ mongoose.connection.once('open', async () => {
 
 });
 
+// Health check (keep-alive)
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 // Routes
 app.use('/api/auth', require('./routes/auth.js'));
 app.use('/api/admin', require('./routes/admin.js'));
